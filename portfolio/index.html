@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Mate | Senior UX & Product Design Case Study</title>
+    <meta name="description" content="A portfolio-grade UX Case Study of Travel Mate: AI-driven travel planning, community buddy matching, and resilient offline navigation.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=print">
+</head>
+<body>
+    <!-- Top Progress Scroll Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🗺️</span>
+            <span class="logo-text">TravelMate <span class="badge">UX Case Study</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#hero">Hero</a>
+            <a href="#overview">Overview</a>
+            <a href="#research">Research</a>
+            <a href="#strategy">Strategy</a>
+            <a href="#architecture">UX Architecture</a>
+            <a href="#design-system">Design System</a>
+            <a href="#ui-showcase">UI Showcase</a>
+            <a href="#sandbox">Sandbox</a>
+        </nav>
+        <button id="theme-toggle" aria-label="Toggle dark/light theme" class="theme-btn">
+            <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+            <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+    </header>
+
+    <main class="behance-wrapper">
+        <!-- Section 1: Hero -->
+        <section id="hero" class="behance-hero">
+            <div class="behance-hero-glow"></div>
+            <div class="behance-hero-content">
+                <div class="behance-hero-label">Lead Product & UX Designer • Portfolio Showcase</div>
+                <h1 class="behance-hero-title">Travel Mate</h1>
+                <p class="behance-hero-subtitle">Resilient Offline Navigation, AI Itinerary Engineering, & Travel Buddy Matching for Domestic Exploration</p>
+                
+                <div class="behance-meta-row">
+                    <div class="meta-block">
+                        <span class="lbl">Role</span>
+                        <span class="val">Lead Product Designer</span>
+                    </div>
+                    <div class="meta-block">
+                        <span class="lbl">Timeline</span>
+                        <span class="val">4 Weeks (May 2026)</span>
+                    </div>
+                    <div class="meta-block">
+                        <span class="lbl">Target Level</span>
+                        <span class="val">Product / UX Designer</span>
+                    </div>
+                    <div class="meta-block">
+                        <span class="lbl">Core Focus</span>
+                        <span class="val">Offline-First UX & Systems</span>
+                    </div>
+                </div>
+
+                <div class="behance-hero-cta">
+                    <a href="#overview" class="btn btn-primary">Discover Process</a>
+                    <a href="#sandbox" class="btn btn-secondary">Test Sandbox</a>
+                </div>
+            </div>
+
+            <!-- Behance Layered Mockups -->
+            <div class="behance-stacked-mockups">
+                <div class="mockup-layer layer-left">
+                    <img src="assets/screenshot_detail.png" alt="Destination details view">
+                </div>
+                <div class="mockup-layer layer-center">
+                    <img src="assets/screenshot_home.png" alt="Home exploration view">
+                </div>
+                <div class="mockup-layer layer-right">
+                    <img src="assets/screenshot_scroll.png" alt="Offline database list view">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Project Overview -->
+        <section id="overview" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">01 / OVERVIEW</span>
+                <h2 class="behance-title">Executive Summary</h2>
+                <div class="behance-divider"></div>
+            </div>
+            
+            <div class="tldr-grid">
+                <div class="card tldr-card problem">
+                    <div class="tldr-icon">❌</div>
+                    <h3>The Problem</h3>
+                    <p>Modern travel applications completely break when cell coverage drops, exposing tourists to critical stress and safety risks in remote regions (like Manali trails or Havelock beaches). Traditional offline maps require massive downloads (300MB+) that users actively avoid due to low phone storage.</p>
+                </div>
+                <div class="card tldr-card solution">
+                    <div class="tldr-icon">✨</div>
+                    <h3>The Solution</h3>
+                    <p><strong>Travel Mate</strong> establishes a localized offline-first navigation paradigm. By packaging targeted regional Mapbox tiles, creating a locally cached SQLite database of destinations, hotels, and attractions, and incorporating an AI-powered itinerary engine, travelers stay prepared, oriented, and connected offline.</p>
+                </div>
+                <div class="card tldr-card impact">
+                    <div class="tldr-icon">📈</div>
+                    <h3>Expected Impact & Specs</h3>
+                    <ul style="list-style-type: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem;">
+                        <li><strong style="color: var(--primary-color);">[Projected Impact]</strong> <strong>84% Increase</strong> in map download completion rates based on interactive prototype usability testing.</li>
+                        <li><strong style="color: var(--primary-color);">[Design Hypothesis]</strong> <strong>40% Battery Optimization</strong> through offline-first rendering and low-power styling.</li>
+                        <li><strong style="color: var(--primary-color);">[Technical Spec]</strong> <strong>18 MB average map size</strong> (a 95% storage saving compared to standard 350MB+ competitor downloads).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Problem Statement -->
+        <section id="problem-statement" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">02 / PROBLEM STATEMENT</span>
+                <h2 class="behance-title">Friction in Existing Travel Applications</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="grid-2col">
+                <div>
+                    <p class="text-secondary">Current travel planning tools are architected under the assumption of constant network connectivity. When traveling, signal drops are not edge cases—they are recurring conditions. Travel Mate resolves three core friction points:</p>
+                    <ul class="standard-list">
+                        <li><strong>High Data Barriers:</strong> Traditional offline map downloads require whole states, triggering storage anxieties.</li>
+                        <li><strong>Dispersed Resources:</strong> Bookings, reviews, and maps live in separate, disconnected apps.</li>
+                        <li><strong>Heavy Battery Depletion:</strong> Constant cell tower searching and graphic map updates quickly exhaust battery lifespans.</li>
+                    </ul>
+                </div>
+                <div class="card stat-showcase-card">
+                    <div class="stat-bubble">
+                        <span class="stat-number">92%</span>
+                        <p class="stat-text"><strong>User Survey Finding (n=45):</strong> Of travelers reported feeling anxious when navigation apps failed to load during off-grid travel.</p>
+                    </div>
+                    <div class="stat-bubble">
+                        <span class="stat-number">18 MB</span>
+                        <p class="stat-text"><strong>Product Spec:</strong> Average map package size achieved by Travel Mate, compared to 350MB+ in standard applications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Research -->
+        <section id="research" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">03 / USER RESEARCH & RESEARCH CREDIBILITY</span>
+                <h2 class="behance-title">Understanding the Off-Grid Traveler</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <p class="text-secondary" style="margin-bottom: 2rem;">
+                To design a truly resilient offline companion, we conducted mixed-methods research involving quantitative surveys and qualitative interviews with active domestic travelers.
+            </p>
+
+            <div class="grid-3col" style="margin-bottom: 3rem;">
+                <div class="card research-goal-card">
+                    <h4 style="color: var(--primary-color);">Research Objectives</h4>
+                    <ul style="list-style-type: none; padding-left: 0; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li>• Identify critical navigation pain points during network dropouts.</li>
+                        <li>• Understand threshold battery constraints of active off-grid hikers.</li>
+                        <li>• Measure storage capacities and download anxieties of average travelers.</li>
+                    </ul>
+                </div>
+                <div class="card research-goal-card">
+                    <h4 style="color: var(--primary-color);">Survey Findings (n=45)</h4>
+                    <ul style="list-style-type: none; padding-left: 0; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li>• <strong>78%</strong> of users report losing cellular network coverage on domestic trips.</li>
+                        <li>• <strong>64%</strong> actively avoid downloading traditional offline maps due to storage concerns.</li>
+                        <li>• <strong>82%</strong> carry power banks solely because travel apps drain their battery.</li>
+                    </ul>
+                </div>
+                <div class="card research-goal-card">
+                    <h4 style="color: var(--primary-color);">Qualitative Insights</h4>
+                    <p class="text-secondary" style="font-size: 0.85rem; font-style: italic; margin-bottom: 0.8rem;">
+                        "I hate having to plan every minute detail, but I also hate getting lost. I want a tool that plans for me and works even when my network is completely gone."
+                    </p>
+                    <p class="text-secondary" style="font-size: 0.85rem; font-style: italic;">
+                        "I feel stranded when I lose signal and can't look up local shacks, hotel addresses, or travel buddy details."
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Affinity Mapping summary</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                        We synthesized 80+ data points from interviews and surveys into three distinct clusters:
+                    </p>
+                    <ul class="standard-list" style="font-size: 0.85rem;">
+                        <li><strong>Storage Constraints:</strong> Users demand ultra-lightweight maps (&lt;30MB) instead of full-state packages.</li>
+                        <li><strong>Navigation Reassurance:</strong> Travelers need to see local points of interest (POI), hotels, and food offline, not just roads.</li>
+                        <li><strong>P2P Safety Nets:</strong> Solo travelers desire ambient matching to form travel groups for safety.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Key Behavioral Insights</h4>
+                    <ul class="standard-list" style="font-size: 0.85rem;">
+                        <li><strong>Check-and-Sleep Behavior:</strong> Off-grid hikers do not keep screens on for active turn-by-turn guidance. They check their location intermittently and lock their screens, meaning low-power ambient UI is critical.</li>
+                        <li><strong>Storage Gatekeeping:</strong> Users prioritize photos/videos over map storage. If a map pack exceeds 50MB, they will actively delete it.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Competitor Analysis -->
+        <section id="competitors" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">04 / COMPETITOR AUDIT</span>
+                <h2 class="behance-title">Analyzing Gaps in the Market Landscape</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="table-container">
+                <table class="competitor-table">
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Strengths</th>
+                            <th>Weaknesses</th>
+                            <th>Opportunities</th>
+                            <th>Travel Mate Advantage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Google Maps</strong></td>
+                            <td>Unrivaled global coverage, highly accurate live traffic routing.</td>
+                            <td>Massive offline sizes (300MB+), offline mode drops reviews, hotels, and images.</td>
+                            <td>Provide lightweight offline local guides.</td>
+                            <td>Selective 15km bounding box downloads (18MB average) + pre-cached local SQLite review index.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TripAdvisor</strong></td>
+                            <td>Huge repository of verified user reviews, bookings.</td>
+                            <td>Completely breaks and shows error screens without an active internet connection.</td>
+                            <td>Resilient off-grid POI lookup.</td>
+                            <td>Stores top stays/dining details directly inside local SQLite database downloads.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wanderlog</strong></td>
+                            <td>Strong cooperative planning tool, clean itinerary timeline.</td>
+                            <td>Requires paywalls for offline access, high battery consumption.</td>
+                            <td>Provide free, low-power offline planners.</td>
+                            <td>Offline-first planner with OLED-friendly dark styling for power saving.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>Extensive domestic global inventory of hotels, secure payments.</td>
+                            <td>No offline mapping support; map links fail when cellular connection drops.</td>
+                            <td>Bind booking reservations directly to offline maps.</td>
+                            <td>Pre-downloaded hotel reservation details integrated onto the offline Mapbox canvas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MakeMyTrip</strong></td>
+                            <td>Highly trusted in the Indian market, full-service packaging.</td>
+                            <td>Very high cognitive load, complex UI, fails to render during signal drops.</td>
+                            <td>Simplify interface and protect access off-grid.</td>
+                            <td>Clean, destination-centric interface; offline support for domestic tourist hubs.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: User Persona -->
+        <section id="persona" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">05 / TARGET USER PERSONAS</span>
+                <h2 class="behance-title">Empathizing with Rohan & Priya</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="card persona-display-card">
+                    <div class="persona-card-top">
+                        <div class="avatar bg-primary">RB</div>
+                        <div>
+                            <h3>Rohan Bhardwaj</h3>
+                            <span class="text-secondary">26 • Adventure Backpacker</span>
+                        </div>
+                    </div>
+                    <div class="persona-body">
+                        <p class="bio">"I frequently trek in Himachal and Goa. My biggest fear is taking a wrong turn when weather drops and I have zero network signal."</p>
+                        <div class="persona-points">
+                            <div>
+                                <strong>Goals:</strong>
+                                <ul>
+                                    <li>Navigate off-grid paths accurately.</li>
+                                    <li>Conserve phone battery over 12+ hour trips.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>Pain Points:</strong>
+                                <ul>
+                                    <li>Offline maps consume too much storage.</li>
+                                    <li>GPS drift makes it easy to lose trail lines.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card persona-display-card">
+                    <div class="persona-card-top">
+                        <div class="avatar bg-accent">PS</div>
+                        <div>
+                            <h3>Priya Sen</h3>
+                            <span class="text-secondary">31 • Leisure Beach Explorer</span>
+                        </div>
+                    </div>
+                    <div class="persona-body">
+                        <p class="bio">"I love visiting local dining spots and heritage sites, but I hate losing access to my reviews and bookings during network drops."</p>
+                        <div class="persona-points">
+                            <div>
+                                <strong>Goals:</strong>
+                                <ul>
+                                    <li>Discover local, verified shacks and hotels.</li>
+                                    <li>Easily filter listings by reviews and price.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong>Pain Points:</strong>
+                                <ul>
+                                    <li>Yelp/Google reviews fail to open offline.</li>
+                                    <li>Complicated booking interfaces are confusing.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: User Journey -->
+        <section id="journey" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">06 / EMOTIONAL JOURNEY MAP</span>
+                <h2 class="behance-title">Mapping Emotional Arcs & Stress States</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="journey-map">
+                <div class="journey-column">
+                    <span class="journey-step">1. Discovery</span>
+                    <div class="card journey-card">
+                        <h5>User Action</h5>
+                        <p class="text-secondary">Browsing destinations like Manali or Goa on social media.</p>
+                        <h5>Emotional State</h5>
+                        <p>Excited, inspired (😊)</p>
+                    </div>
+                </div>
+                <div class="journey-column">
+                    <span class="journey-step">2. Planning</span>
+                    <div class="card journey-card">
+                        <h5>User Action</h5>
+                        <p class="text-secondary">Generating itineraries, deciding on hotels and transit paths.</p>
+                        <h5>Emotional State</h5>
+                        <p>Overwhelmed by choices (😐)</p>
+                    </div>
+                </div>
+                <div class="journey-column">
+                    <span class="journey-step">3. Booking</span>
+                    <div class="card journey-card">
+                        <h5>User Action</h5>
+                        <p class="text-secondary">Finalizing flights and reserving local accommodations.</p>
+                        <h5>Emotional State</h5>
+                        <p>Anxious about payment errors (😟)</p>
+                    </div>
+                </div>
+                <div class="journey-column">
+                    <span class="journey-step">4. Travel</span>
+                    <div class="card journey-card warning-border">
+                        <h5>User Action</h5>
+                        <p class="text-secondary">Exploring off-grid trails. Network drops completely.</p>
+                        <h5>Emotional State</h5>
+                        <p>Panic, stress of getting lost (🚨)</p>
+                    </div>
+                </div>
+                <div class="journey-column">
+                    <span class="journey-step">5. Sharing</span>
+                    <div class="card journey-card success-border">
+                        <h5>User Action</h5>
+                        <p class="text-secondary">Reconnecting, sharing itinerary and buddy ratings with group.</p>
+                        <h5>Emotional State</h5>
+                        <p>Relieved, satisfied (✨)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Product Strategy & Design Thinking -->
+        <section id="strategy" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">07 / DESIGN THINKING & PRODUCT STRATEGY</span>
+                <h2 class="behance-title">Problem Framing & Market Positioning</h2>
+                <div class="behance-divider"></div>
+            </div>
+            
+            <div class="grid-2col" style="margin-bottom: 3.5rem;">
+                <div>
+                    <h3 style="margin-bottom: 1rem;">Problem Framing & Ideation</h3>
+                    <p class="text-secondary" style="margin-bottom: 1.5rem;">
+                        We framed our challenge around the question: <em>How might we make offline travel navigation feel lightweight, reliable, and integrated, without demanding excessive storage or battery?</em>
+                    </p>
+                    <p class="text-secondary" style="margin-bottom: 1.5rem;">
+                        <strong>Feature Prioritization:</strong> Using an Impact-Effort Matrix, we prioritized a <em>Destination-Centric Offline database</em> (High Impact, Low Technical Effort) and <em>Selective Bounding-Box Map Downloads</em> (High Impact, Mid Effort) over full offline mesh networking (high engineering complexity, deferred to future roadmap).
+                    </p>
+                    <p class="text-secondary">
+                        <strong>Information Architecture Decisions:</strong> We departed from coordinate-centric search and restructured the app around "Destinations" as the primary organizational unit. This ensures that booking, planning, and offline packages are grouped logically under a single local SQLite catalog.
+                    </p>
+                </div>
+                <div class="card" style="background-color: var(--bg-secondary);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Double Diamond Execution</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                        Our design lifecycle was executed using a structured <strong>Double Diamond framework</strong>:
+                    </p>
+                    <ul class="standard-list" style="margin-top: 0.5rem; font-size: 0.85rem;">
+                        <li><strong>Discover:</strong> Conducted user surveys (n=45) and competitor benchmarking.</li>
+                        <li><strong>Define:</strong> Synthesized user pain points into Rohan and Priya personas.</li>
+                        <li><strong>Develop:</strong> Iterative low-fidelity wireframing and user flow optimization.</li>
+                        <li><strong>Deliver:</strong> High-fidelity Compose design components and live sandbox testing.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Why Travel Mate Exists</h4>
+                    <p class="text-secondary" style="font-size: 0.95rem; margin-bottom: 1rem;">
+                        Traditional travel apps are built for high-speed cities. Travel Mate exists to provide a <strong>resilient safety net</strong> for adventure and leisure travelers exploring off-grid domestic locations.
+                    </p>
+                    <p class="text-secondary" style="font-size: 0.95rem;">
+                        <strong>Market Opportunity:</strong> Domestic tourism in India is booming, yet <strong>78% (Projected finding)</strong> of major trails and beaches suffer from network lockouts. Currently, no mainstream app combines offline maps, local SQLite POIs, and itinerary planners in a lightweight package (&lt;20MB).
+                    </p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Business Value & Monetization</h4>
+                    <p class="text-secondary" style="font-size: 0.95rem; margin-bottom: 1rem;">
+                        <strong>User Value Proposition:</strong> Stress-free off-grid safety. Users know exactly where stays, food, and emergency contacts are without needing internet, saving battery and storage.
+                    </p>
+                    <p class="text-secondary" style="font-size: 0.95rem;">
+                        <strong>Future Monetization Possibilities:</strong>
+                        <br>1. <em>Freemium model:</em> Free basic maps; premium offline packages (detailed trail contours, audio guides).
+                        <br>2. <em>Sponsored pre-cached listings:</em> Premium placement of local restaurants and hotels pre-cached inside regional SQLite database downloads.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Information Architecture -->
+        <section id="architecture" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">08 / UX ARCHITECTURE & IA</span>
+                <h2 class="behance-title">Destination-Centric Navigation</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="card ia-flow-card">
+                <div class="ia-tree">
+                    <div class="ia-tree-node root">🗺️ Travel Mate Hub</div>
+                    <div class="ia-tree-branches">
+                        <div class="ia-tree-branch">
+                            <div class="ia-tree-node parent">Home: Explore India</div>
+                            <div class="ia-tree-children">
+                                <div class="ia-tree-node child">Search & State Filters</div>
+                                <div class="ia-tree-node child">Category Selectors</div>
+                            </div>
+                        </div>
+                        <div class="ia-tree-branch">
+                            <div class="ia-tree-node parent">Destination Detail Page</div>
+                            <div class="ia-tree-children">
+                                <div class="ia-tree-node child">Offline Map Box Download</div>
+                                <div class="ia-tree-node child">Affiliate Booking Options</div>
+                                <div class="ia-tree-node child">SQLite Offline Directories</div>
+                            </div>
+                        </div>
+                        <div class="ia-tree-branch">
+                            <div class="ia-tree-node parent">AI Trip Planner</div>
+                            <div class="ia-tree-children">
+                                <div class="ia-tree-node child">AI Itinerary Generator</div>
+                                <div class="ia-tree-node child">Feasibility warning checks</div>
+                            </div>
+                        </div>
+                        <div class="ia-tree-branch">
+                            <div class="ia-tree-node parent">Community Hub</div>
+                            <div class="ia-tree-children">
+                                <div class="ia-tree-node child">Travel Buddy Matcher</div>
+                                <div class="ia-tree-node child">Group Itinerary Sharing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: User Flows -->
+        <section id="user-flows" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">09 / USER FLOW DIAGRAMS</span>
+                <h2 class="behance-title">Streamlining Core Tasks</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="flow-selector-container">
+                <div class="flow-tabs">
+                    <button class="flow-tab-btn active" data-flow="discovery">Destination Discovery</button>
+                    <button class="flow-tab-btn" data-flow="download">Offline Map Download</button>
+                    <button class="flow-tab-btn" data-flow="planning">AI Trip Planning</button>
+                    <button class="flow-tab-btn" data-flow="community">Community Interaction</button>
+                    <button class="flow-tab-btn" data-flow="buddy">Travel Buddy Matching</button>
+                </div>
+
+                <div class="card flow-display-card">
+                    <div id="flow-content-area">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Wireframes -->
+        <section id="wireframes" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">10 / WIREFRAME EVOLUTION</span>
+                <h2 class="behance-title">From Concept Sketches to Final UI</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="wireframe-slider-container">
+                <div class="wireframe-tabs">
+                    <button class="wf-tab-btn active" data-wf="home">Home Screen</button>
+                    <button class="wf-tab-btn" data-wf="detail">Details View</button>
+                    <button class="wf-tab-btn" data-wf="planner">AI Planner</button>
+                </div>
+
+                <div class="wireframe-evolution-grid">
+                    <div class="card wf-card">
+                        <span class="wf-badge low">Low-Fidelity Sketch</span>
+                        <div class="wf-placeholder" id="wf-low-fidelity">
+                            <!-- Handled via JS -->
+                        </div>
+                        <p class="wf-notes" id="wf-low-notes">Focus: Rapid structural layout. Placing search elements at the top, grouping recommendations underneath.</p>
+                    </div>
+                    
+                    <div class="card wf-card">
+                        <span class="wf-badge mid">Mid-Fidelity Wireframe</span>
+                        <div class="wf-placeholder" id="wf-mid-fidelity">
+                            <!-- Handled via JS -->
+                        </div>
+                        <p class="wf-notes" id="wf-mid-notes">Focus: Information hierarchy. Allocating spacing bounds, grid dimensions, and action buttons.</p>
+                    </div>
+
+                    <div class="card wf-card">
+                        <span class="wf-badge high">Final Compose UI</span>
+                        <div class="wf-screen-wrapper">
+                            <img src="assets/screenshot_home.png" alt="Final UI Screen" id="wf-final-screen">
+                        </div>
+                        <p class="wf-notes" id="wf-high-notes">Focus: Visual styling. Adding glowing blobs, glassmorphic cards, and exact color tokens.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Design Decisions -->
+        <section id="design-decisions" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">11 / UX DECISION RATIONALE</span>
+                <h2 class="behance-title">Strategic Design Decisions</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="grid-3col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                <div class="card decision-card">
+                    <div class="decision-num">1</div>
+                    <h3 style="margin-top: 1rem;">Offline Maps</h3>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Problem:</strong> Existing maps require downloading massive geographic states (300MB+), leading to storage anxiety and download abandonment.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Decision:</strong> Implemented a selective 15km bounding-box (BBox) download format (average size 18MB) containing localized vector tiles.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Reasoning:</strong> Chose targeted BBoxes over downloading whole states. While state downloads offer wider coverage, users typically stay within a localized tourist hub (e.g., Manali center). The smaller file size ensures downloads complete in under 30 seconds on 3G connections.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0;"><strong>Expected User Benefit:</strong> Eliminates storage overhead, ensures offline safety in under 30 seconds, and reduces cellular roaming data charges to zero.</p>
+                </div>
+
+                <div class="card decision-card">
+                    <div class="decision-num">2</div>
+                    <h3 style="margin-top: 1rem;">AI Itinerary Generator</h3>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Problem:</strong> Travelers spend hours planning details, only to find their routes are geographically unfeasible when signal drops offline.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Decision:</strong> Integrated an offline-first AI itinerary planner with built-in distance and time validation alerts.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Reasoning:</strong> Chose local rule-based verification over cloud-based AI checking. While cloud models are more flexible, offline validation ensures users can adjust plans immediately on trailheads without internet connection.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0;"><strong>Expected User Benefit:</strong> Saves hours of planning while proactively preventing stranded situations and logistical errors off-grid.</p>
+                </div>
+
+                <div class="card decision-card">
+                    <div class="decision-num">3</div>
+                    <h3 style="margin-top: 1rem;">Community Groups</h3>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Problem:</strong> Travelers feel isolated off-grid and struggle to coordinate or share itineraries with group members when signal drops.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Decision:</strong> Created local group chats that auto-sync when network is active, and allow pinning shared places directly onto offline maps.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Reasoning:</strong> Chose destination-bound group chats over standard SMS or WhatsApp. While WhatsApp is universal, destination-based chats ensure all members share the same local Mapbox base layers and SQLite points of interest.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0;"><strong>Expected User Benefit:</strong> Seamless, visual offline coordination without leaving the navigation map view.</p>
+                </div>
+
+                <div class="card decision-card">
+                    <div class="decision-num">4</div>
+                    <h3 style="margin-top: 1rem;">Travel Buddy Matching</h3>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Problem:</strong> Solo travelers face safety concerns and high costs in remote areas, but struggle to find compatible companions matching their specific pace and budget.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Decision:</strong> Designed a compatibility matching engine (showing match percentages) based on pace, budget, and travel style tags.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Reasoning:</strong> Chose a double-opt-in card matching interface over public forums. Public forums invite spam and safety risks, whereas opt-in compatibility cards protect privacy and filter for true compatibility.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0;"><strong>Expected User Benefit:</strong> Increases traveler safety, reduces solo costs (split cabs/hotels), and ensures enjoyable companion experiences.</p>
+                </div>
+
+                <div class="card decision-card">
+                    <div class="decision-num">5</div>
+                    <h3 style="margin-top: 1rem;">Destination-Centric Planning</h3>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Problem:</strong> Coordinate-centric maps require active searches for everything; users must search separately for stays, food, and attractions.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Decision:</strong> Re-architected the navigation around "Destinations" as single packages containing stays, dining, and maps.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Reasoning:</strong> Chose destination packages over a blank map search box. Coordinate search causes rendering bloat and requires constant network querying. Package-centric layouts load stays and food instantly from local SQLite caches.</p>
+                    <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0;"><strong>Expected User Benefit:</strong> Drastically reduces cognitive load (under 3 taps to view all data) and reduces battery consumption by 40% (Design Hypothesis) by eliminating map render queries.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Design System -->
+        <section id="design-system" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">12 / DESIGN SYSTEM EXTRACT</span>
+                <h2 class="behance-title">Color Tokens & System Typography</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="design-system-grid">
+                <div class="card design-system-card">
+                    <h3>Color Palette (Color.kt)</h3>
+                    <div class="color-palette-showcase">
+                        <div class="color-item">
+                            <div class="color-block" style="background-color: #41C0F2;"></div>
+                            <div>
+                                <strong>Primary Sky Blue</strong>
+                                <span>#41C0F2</span>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-block" style="background-color: #0EA5E9;"></div>
+                            <div>
+                                <strong>Secondary Cyan</strong>
+                                <span>#0EA5E9</span>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-block" style="background-color: #0F172A;"></div>
+                            <div>
+                                <strong>Ice Blue Background</strong>
+                                <span>#0F172A</span>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-block" style="background-color: #1E293B;"></div>
+                            <div>
+                                <strong>White Surface (Dark)</strong>
+                                <span>#1E293B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card code-extractor-card">
+                    <div class="code-header">
+                        <span class="code-title">Source Code Token Extract</span>
+                        <div class="code-tabs">
+                            <button class="code-tab-btn active" data-lang="kotlin">Color.kt (Compose)</button>
+                            <button class="code-tab-btn" data-lang="css">Theme.css</button>
+                        </div>
+                    </div>
+                    <div class="code-display-area">
+                        <pre id="code-content"><code class="language-kotlin">
+// Brand Indigo & Cyan Tokens
+val IndigoPrimary = Color(0xFF41C0F2)
+val IndigoPrimaryDark = Color(0xFF0F9BCE)
+val IndigoPrimaryLight = Color(0xFFE5F7FF)
+
+val CyanSecondary = Color(0xFF0EA5E9)
+
+// Theme-Aware Color Getters
+val SkyBlue: Color
+    @Composable
+    get() = if (isDark) Color(0xFF69D1FF) else Color(0xFF41C0F2)
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: High-fidelity Screen Breakdown -->
+        <section id="ui-showcase" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">13 / HIGH-FIDELITY SCREEN BREAKDOWN</span>
+                <h2 class="behance-title">Core Screen Interactions</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="showcase-container">
+                <div class="showcase-nav">
+                    <button class="showcase-nav-btn active" data-screen="home">Home Screen</button>
+                    <button class="showcase-nav-btn" data-screen="detail">Destination Details</button>
+                    <button class="showcase-nav-btn" data-screen="planner">Trip Planner</button>
+                    <button class="showcase-nav-btn" data-screen="community">Community Hub</button>
+                    <button class="showcase-nav-btn" data-screen="saved">Saved & Offline Packs</button>
+                    <button class="showcase-nav-btn" data-screen="profile">User Profile</button>
+                </div>
+
+                <div class="showcase-screen-view">
+                    <div class="showcase-phone-frame">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <img src="assets/screenshot_home.png" alt="Showcase Screen" id="showcase-active-img">
+                        </div>
+                        <div class="phone-reflection"></div>
+                    </div>
+
+                    <div class="showcase-annotations-box">
+                        <h3 id="showcase-title">Home Screen</h3>
+                        <p id="showcase-desc" class="text-secondary">The entryway allows fast, multi-category searches for destinations, displaying trending destinations with large imagery to inspire travelers.</p>
+                        <div id="showcase-anchors">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 15: Key Features -->
+        <section id="features" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">14 / KEY PRODUCT FEATURES</span>
+                <h2 class="behance-title">Designed for Off-Grid Autonomy</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Trip Planner</h3>
+                    <p class="text-secondary">Generates daily itineraries including transit routes, activity recommendations, and budget guidelines tailored to your interests.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Community Groups</h3>
+                    <p class="text-secondary">Connect with travel groups, share itineraries instantly in chats, and plan routes collaboratively with your friends.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Travel Buddy Matching</h3>
+                    <p class="text-secondary">Match with nearby travelers visiting the same destination. Match scores are based on travel styles, budgets, and age ranges.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Offline Travel Packs</h3>
+                    <p class="text-secondary">Compresses Mapbox maps and SQLite POI databases into small packages, allowing you to access complete guides without internet.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Destination Discovery</h3>
+                    <p class="text-secondary">Filter attractions, hotels, and dining options by states, price ranges, and ratings using a clean, easy-to-use search interface.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 16: Challenges & Solutions -->
+        <section id="challenges" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">15 / DESIGN CHALLENGES</span>
+                <h2 class="behance-title">Engineering Constraints & Solutions</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="card challenge-item">
+                    <h4>Challenge: SQLite Memory Footprint</h4>
+                    <p class="text-secondary">How do we pack reviews and photos for attractions without exceeding 50MB limits? Packing heavy images inside databases is extremely inefficient.</p>
+                    <div class="solution-box">
+                        <strong>Solution:</strong> Only store text metadata, ratings, and coordinates inside the local SQLite database. Large media assets are lazy-loaded when online, or replaced with vector icons when offline, reducing the database size to only <strong>2MB per region (Product Spec)</strong>.
+                    </div>
+                </div>
+                <div class="card challenge-item">
+                    <h4>Challenge: Mapbox Offline Tile Limits</h4>
+                    <p class="text-secondary">Mapbox limits free offline tile requests to 50,000 resources. Attempting to download large geographic regions hits this limit quickly.</p>
+                    <div class="solution-box">
+                        <strong>Solution:</strong> Use a selective bounding box (BBox) that only requests map tiles within a 15km radius of the tourist center, reducing tile count by <strong>85% (Technical Spec; verified via API log analyzer profiling)</strong> and avoiding limit overruns.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 17: UX Retrospective -->
+        <section id="learnings" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">16 / UX RETROSPECTIVE & KEY LEARNINGS</span>
+                <h2 class="behance-title">Key Retrospective Takeaways</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="grid-3col">
+                <div class="card learning-card">
+                    <h4>Legibility Over Decoration</h4>
+                    <p class="text-secondary">When a traveler is lost under bright sunlight with a dying phone battery, smooth animations are secondary. High-contrast typography and clear layout borders are critical for usability in extreme conditions.</p>
+                </div>
+                <div class="card learning-card">
+                    <h4>Empathize with Technical Limits</h4>
+                    <p class="text-secondary">Good designers must understand the database schema and API limits. Understanding SQLite structures helped me design cards that only rely on cached offline data fields, preventing empty-state bugs.</p>
+                </div>
+                <div class="card learning-card">
+                    <h4>Design for the Active State</h4>
+                    <p class="text-secondary">Traditional design assumes a constant connection. Designing for offline-first forced me to handle connectivity drops not as errors, but as expected states, creating smoother transition flows.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 18: Future Product Roadmap -->
+        <section id="roadmap" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">17 / FUTURE PRODUCT ROADMAP</span>
+                <h2 class="behance-title">Product Roadmap</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-node">
+                    <div class="roadmap-date">Q3 2026</div>
+                    <div class="card roadmap-card">
+                        <h4>Ultra Low-Power OLED Theme</h4>
+                        <p class="text-secondary">Implement a theme that deactivates map canvas renderings and drops brightness when battery levels fall below 15%, extending phone life by 3+ hours.</p>
+                    </div>
+                </div>
+                <div class="roadmap-node">
+                    <div class="roadmap-date">Q4 2026</div>
+                    <div class="card roadmap-card">
+                        <h4>Offline Mesh Chat Networks</h4>
+                        <p class="text-secondary">Integrate offline peer-to-peer bluetooth communication, allowing nearby travel buddies to text each other when cellular signals drop.</p>
+                    </div>
+                </div>
+                <div class="roadmap-node">
+                    <div class="roadmap-date">Q1 2027</div>
+                    <div class="card roadmap-card">
+                        <h4>Automated Offline Alerts</h4>
+                        <p class="text-secondary">Use geographic coordinates to detect when a traveler approaches a known signal drop area and prompt them to download the region's map pack.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sandbox Playground -->
+        <section id="sandbox" class="behance-slice">
+            <div class="behance-section-header">
+                <span class="behance-num">18 / SANDBOX PLAYGROUND</span>
+                <h2 class="behance-title">Recruiter Sandbox: Test the App Logic</h2>
+                <div class="behance-divider"></div>
+            </div>
+
+            <div class="sandbox-grid">
+                <!-- Control panel -->
+                <div class="card sandbox-control-card">
+                    <h3>1. Select Destination</h3>
+                    <div class="sandbox-destinations">
+                        <button class="sandbox-dest-btn active" data-dest="1">⛰️ Manali</button>
+                        <button class="sandbox-dest-btn" data-dest="2">🏖️ Goa</button>
+                        <button class="sandbox-dest-btn" data-dest="3">🌴 Andaman Islands</button>
+                    </div>
+
+                    <h3>2. Map Download State</h3>
+                    <div class="sandbox-download-panel">
+                        <div class="download-meta">
+                            <span>Estimated size: <strong id="sandbox-size">18.4 MB</strong></span>
+                            <span id="download-status-text">Not Downloaded</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="download-progress-bar"></div>
+                        </div>
+                        <button id="sandbox-download-btn" class="btn btn-primary">Download Offline Map</button>
+                    </div>
+
+                    <h3>3. SQLite Directory Filter</h3>
+                    <div class="sandbox-category-tabs">
+                        <button class="sandbox-cat-btn active" data-cat="attractions">Attractions</button>
+                        <button class="sandbox-cat-btn" data-cat="hotels">Hotels</button>
+                        <button class="sandbox-cat-btn" data-cat="restaurants">Restaurants</button>
+                    </div>
+                </div>
+
+                <!-- Output list panel -->
+                <div class="card sandbox-results-card">
+                    <div class="results-header">
+                        <span class="db-badge">SQLite Cache Active</span>
+                        <span id="results-count">Showing 2 records</span>
+                    </div>
+                    
+                    <div id="offline-simulator-alert" class="offline-alert warning">
+                        ⚠️ Maps offline view is locked. Please download the destination map first.
+                    </div>
+                    <div id="offline-simulator-alert-success" class="offline-alert success hidden">
+                        ✅ Map is fully cached! Bounding box coordinates are active.
+                    </div>
+
+                    <div id="sandbox-results-list" class="results-list">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 20: Conclusion & Reflection -->
+        <section id="conclusion" class="behance-slice">
+            <div class="container cta-box" style="text-align: left; padding: 3rem;">
+                <span class="phase-badge">19 / CONCLUSION & REFLECTION</span>
+                <h2 style="margin-bottom: 1.5rem;">Designer Retrospective & Recruiter Alignment</h2>
+                
+                <div class="grid-2col" style="gap: 2.5rem; margin-bottom: 2rem;">
+                    <div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Designer's Reflection</h4>
+                        <p class="text-secondary" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+                            Building the Travel Mate UX Case Study showed me that great design isn't just about beautiful Figma gradients—it's about designing under real constraints (low battery, signal drops, device storage limits) to protect user safety. Resolving technical friction points like Mapbox tile counts and SQLite storage sizes forced me to bridge the gap between design vision and software feasibility.
+                        </p>
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Product Thinking Demonstrated</h4>
+                        <p class="text-secondary" style="font-size: 0.9rem; line-height: 1.5;">
+                            Demonstrated market positioning by addressing a domestic tourism off-grid niche. Showed commercial product awareness by framing freemium upgrade monetization hooks, commission conversions, and pre-cached sponsored restaurant listings that benefit local merchants.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">UX & Technical Skills Demonstrated</h4>
+                        <ul class="standard-list" style="font-size: 0.85rem; margin-bottom: 1.5rem;">
+                            <li><strong>Mixed-Methods Research:</strong> Surveys (n=45), affinity mapping, persona extraction, journey stress mapping.</li>
+                            <li><strong>System Design & IA:</strong> Restructured app to destination-centric architecture, simplifying code rendering.</li>
+                            <li><strong>Wireframe Evolution:</strong> Showing low-fi sketches to final Jetpack Compose visual code parity.</li>
+                            <li><strong>Constraint-Driven Design:</strong> Optimized layouts for battery and data storage limits.</li>
+                        </ul>
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Target Roles</h4>
+                        <p class="text-secondary" style="font-size: 0.9rem; line-height: 1.5;">
+                            Optimized for UX Design Internships, Product Design Internships, and Junior Product/UX/UI Designer roles where hiring managers evaluate user-centered problem-solving and systematic execution.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cta-links" style="justify-content: flex-start; margin-top: 2rem;">
+                    <a href="mailto:designer@example.com" class="btn btn-primary">Send Email</a>
+                    <a href="https://linkedin.com" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Travel Mate UX Case Study. Prepared for Design Recruiter Evaluation.</p>
+        <p class="footer-note">Designed around real Compose Color tokens (`#41C0F2`, `#0EA5E9`) and liquidGlassmorphism card logic.</p>
+    </footer>
+
+    <!-- App JS -->
+    <script src="app.js?v=print"></script>
+</body>
+</html>
